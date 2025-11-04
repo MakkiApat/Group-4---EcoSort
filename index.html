@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoSort: Smart Waste Tracker</title>
+    <!-- Load Tailwind CSS from CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Ensure the entire body and root element fill the screen */
+        body, #root {
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar for a darker theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1f2937; /* Gray-800 */
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #34d399; /* Green-400 */
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 font-sans">
+    <div id="root"></div>
+
+    <!--
+      CRITICAL FIX:
+      These script tags are necessary in a Canvas/Vite environment to make
+      the globally injected variables (__app_id, __firebase_config, etc.)
+      available to your React application's initialization logic.
+      They must be placed BEFORE the module script that loads the app.
+    -->
+    <script>
+        window.__app_id = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        window.__firebase_config = typeof __firebase_config !== 'undefined' ? __firebase_config : '{}';
+        window.__initial_auth_token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+    </script>
+
+    <!-- This is where your main React application is loaded -->
+    <!-- CORRECTED PATH: Changed from /src/main.jsx to /src/entry-client.jsx -->
+    <script type="module" src="/src/entry-client.jsx"></script>
+</body>
+</html>
